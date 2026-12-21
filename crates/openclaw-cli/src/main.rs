@@ -88,6 +88,12 @@ enum Commands {
         action: GatewayCommands,
     },
 
+    /// Work with stored sessions
+    Sessions {
+        #[command(subcommand)]
+        action: SessionsCommands,
+    },
+
     /// Channel management
     Channels {
         /// List configured channels
@@ -167,6 +173,28 @@ enum GatewayCommands {
 
     /// Check gateway status
     Status,
+}
+
+#[derive(Subcommand)]
+enum SessionsCommands {
+    /// Write one stored session to stdout as JSONL
+    Export {
+        /// Exact session key returned by the gateway
+        session_key: String,
+
+        /// Output format
+        #[arg(long, value_enum)]
+        format: ExportFormat,
+
+        /// Gateway data directory containing the events database
+        #[arg(long)]
+        data_dir: Option<std::path::PathBuf>,
+    },
+}
+
+#[derive(Clone, clap::ValueEnum)]
+enum ExportFormat {
+    HermesTrajectory,
 }
 
 #[derive(Subcommand)]
@@ -275,10 +303,14 @@ async fn main() -> anyhow::Result<()> {
         EnvFilter::new("info")
     };
 
-    tracing_subscriber::registry()
-        .with(fmt::layer().with_target(false))
-        .with(filter)
-        .init();
+    let subscriber = tracing_subscriber::registry().with(filter);
+    let logs = fmt::layer().with_target(false);
+    if matches!(cli.command, Some(Commands::Sessions { .. })) {
+        // Keep stdout machine-readable even with --verbose.
+        subscriber.with(logs.with_writer(std::io::stderr)).init();
+    } else {
+        subscriber.with(logs).init();
+    }
 
     // If no command, show help or run onboard for first-time users
     let command = if let Some(cmd) = cli.command {
@@ -353,6 +385,14 @@ async fn main() -> anyhow::Result<()> {
             };
             commands::run_gateway(args).await?;
         }
+
+        Commands::Sessions { action } => match action {
+            SessionsCommands::Export {
+                session_key,
+                format: ExportFormat::HermesTrajectory,
+                data_dir,
+            } => commands::sessions::export_hermes(session_key, data_dir)?,
+        },
 
         Commands::Channels { list: _, probe } => {
             if probe {

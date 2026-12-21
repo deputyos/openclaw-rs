@@ -15,6 +15,7 @@
 pub mod auth;
 pub mod config;
 pub mod events;
+pub mod export;
 pub mod secrets;
 pub mod types;
 pub mod validation;

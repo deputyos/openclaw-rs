@@ -1,0 +1,27 @@
+{
+  "conversations": [
+    {
+      "from": "system",
+      "value": "Tool definitions were not recorded.\n<tools>\n[]\n</tools>\nEach <tool_call> contains a JSON object with a string name and an arguments object. Results follow in <tool_response> blocks."
+    },
+    {
+      "from": "human",
+      "value": "What Python version is installed?"
+    },
+    {
+      "from": "gpt",
+      "value": "<think>\n</think>\n<tool_call>\n{\"arguments\":{\"command\":\"python3 --version\"},\"name\":\"terminal\"}\n</tool_call>"
+    },
+    {
+      "from": "tool",
+      "value": "<tool_response>\n{\"content\":\"Python 3.11.6\",\"name\":\"terminal\",\"tool_call_id\":\"call_1\"}\n</tool_response>"
+    },
+    {
+      "from": "gpt",
+      "value": "<think>\n</think>\nPython 3.11.6 is installed on this system."
+    }
+  ],
+  "timestamp": "2026-03-30T14:22:31.456789+00:00",
+  "model": "anthropic/claude-sonnet-4.6",
+  "completed": true
+}

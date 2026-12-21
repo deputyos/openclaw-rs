@@ -134,6 +134,34 @@ openclaw configure --section auth
 openclaw agents list
 ```
 
+### Export a session for Hermes
+
+Stop the gateway to release the event store lock. Use the exact session key
+returned by the gateway to write one [Hermes CLI/Interactive trajectory](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/developer-guide/trajectory-format.md#complete-example)
+to stdout. For a custom gateway data directory, add `--data-dir /path/to/gateway`
+(the directory containing `events/`).
+
+```bash
+openclaw sessions export 'agent:default:channel:api:account:gateway:dm:anonymous' \
+  --format hermes-trajectory > session.jsonl
+jq -c . < session.jsonl
+```
+
+Each JSONL record contains `conversations`, the last event's UTC `timestamp`,
+the last nonblank assistant `model` (or `""`), and `completed`. The CLI sets
+`completed` only when the final event is `SessionEnded` with reason
+`user_requested` (the gateway default) or `completed`. Rust callers can pass
+their own completion flag to `openclaw_core::export::hermes_trajectory(&events, completed)`
+with one session's events in chronological order.
+
+The exporter uses a generated system message with an empty tool list and empty
+`<think>` blocks because the log lacks prompts, tool schemas and reasoning.
+The gateway currently leaves the model blank and does not log tool calls or
+results. When present, calls are numbered in order and results are matched by
+name in the same turn, first in, first out. Invalid or non-object arguments
+become `{}`. Review exports before sharing them. Messages, arguments and
+results may contain sensitive data and are exported without redaction.
+
 ### Node.js (via openclaw-node)
 
 ```javascript
