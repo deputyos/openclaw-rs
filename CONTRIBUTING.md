@@ -64,4 +64,10 @@ Open an issue tagged `question` if you're unsure about:
 - Architecture or design decisions
 - Whether a feature is planned
 
-Reaching the maintainer privately: **me@dipankar.name**.
+For security issues, use [private vulnerability reporting](https://github.com/deputyos/openclaw-rs/security/advisories/new); see [SECURITY.md](SECURITY.md).
+
+## Releasing
+
+1. Move the `[Unreleased]` entries in [CHANGELOG.md](CHANGELOG.md) into a new `## [X.Y.Z] - YYYY-MM-DD` section, and bump the workspace version in `Cargo.toml` to match.
+2. Tag the release commit `vX.Y.Z` and push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`).
+3. The release workflow publishes a GitHub Release with that changelog section as its notes. It fails if the section is missing.
