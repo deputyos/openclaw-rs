@@ -12,8 +12,13 @@ pub fn export_hermes(session_key: String, data_dir: Option<PathBuf>) -> Result<(
     let path = data_dir
         .unwrap_or_else(|| GatewayConfig::default().data_dir)
         .join("events");
-    // EventStore::open would otherwise create a new database on a typo.
-    ensure!(path.is_dir(), "Event store not found at {}", path.display());
+    // EventStore::open initializes sled even if the directory already exists.
+    // Require its data and configuration files before opening it for export.
+    ensure!(
+        path.join("db").is_file() && path.join("conf").is_file(),
+        "Event store not found at {}",
+        path.display()
+    );
     let store = EventStore::open(&path)
         .with_context(|| format!("Cannot open {}. Is the gateway running?", path.display()))?;
     let key = SessionKey::new(session_key);

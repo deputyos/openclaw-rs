@@ -117,6 +117,18 @@ fn export_distinguishes_active_and_ended_sessions() {
 }
 
 #[test]
+fn export_does_not_initialize_an_empty_events_directory() {
+    let dir = tempdir().unwrap();
+    let path = dir.path().join("events");
+    std::fs::create_dir(&path).unwrap();
+
+    let output = export(dir.path(), "a", "hermes-trajectory");
+
+    assert!(path.read_dir().unwrap().next().is_none());
+    assert_failure(&output, "Event store not found");
+}
+
+#[test]
 fn export_errors_leave_stdout_empty() {
     let dir = tempdir().unwrap();
     let path = dir.path().join("events");
