@@ -8,6 +8,7 @@ pub mod daemon;
 pub mod doctor;
 pub mod gateway;
 pub mod onboard;
+pub mod sessions;
 pub mod status;
 
 pub use admin::run_admin;
