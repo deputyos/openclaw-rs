@@ -11,19 +11,19 @@
     "lint": "eslint src --ext .vue,.ts"
   },
   "dependencies": {
-    "vue": "^3.5.24",
-    "vue-router": "^4.5.0",
-    "pinia": "^3.0.0",
-    "@vueuse/core": "^12.0.0"
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
+    "pinia": "^4.1.1",
+    "@vueuse/core": "^15.1.0"
   },
   "devDependencies": {
-    "@types/node": "^24.10.1",
-    "@vitejs/plugin-vue": "^6.0.1",
-    "@vue/tsconfig": "^0.8.1",
-    "typescript": "~5.9.3",
-    "vite": "^7.2.4",
-    "vue-tsc": "^3.1.4",
-    "tailwindcss": "^4.0.0",
-    "@tailwindcss/vite": "^4.0.0"
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/tsconfig": "^0.9.1",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.4",
+    "vue-tsc": "^3.4.3",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5"
   }
 }
