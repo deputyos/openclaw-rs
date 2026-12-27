@@ -1,6 +1,9 @@
 //! Agent runtime.
 
+pub mod bootstrap;
+
 use std::collections::HashMap;
+use std::path::Path;
 use std::sync::Arc;
 
 use openclaw_core::events::SessionProjection;
@@ -8,6 +11,8 @@ use openclaw_core::types::{AgentId, SessionKey};
 use openclaw_providers::traits::Provider;
 
 use crate::tools::ToolRegistry;
+
+pub use bootstrap::{BootstrapLimits, compose_system_prompt, load_bootstrap_files};
 
 /// Agent execution context.
 pub struct AgentContext {
@@ -88,6 +93,15 @@ impl AgentRuntime {
     #[must_use]
     pub fn with_system_prompt(mut self, prompt: impl Into<String>) -> Self {
         self.system_prompt = Some(prompt.into());
+        self
+    }
+
+    /// Add the workspace's bootstrap files (`AGENTS.md`, `SOUL.md`, `USER.md`
+    /// and `IDENTITY.md`) after the system prompt set so far.
+    #[must_use]
+    pub fn with_workspace_bootstrap(mut self, workspace: &Path, limits: BootstrapLimits) -> Self {
+        let bootstrap = load_bootstrap_files(workspace, limits);
+        self.system_prompt = compose_system_prompt(self.system_prompt.as_deref(), &bootstrap);
         self
     }
 
