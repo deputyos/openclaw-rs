@@ -293,6 +293,11 @@ let response = runtime.chat("Hello!").await?;
 
 ### Node.js
 
+No npm package is published yet (the `openclaw-node` name on npm is
+an unrelated project); build from source with
+`cargo build -p openclaw-node --release` and link the module into
+your project as `openclaw-node` before running this example.
+
 ```javascript
 import { AgentRuntime } from 'openclaw-node';
 

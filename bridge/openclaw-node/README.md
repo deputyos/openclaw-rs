@@ -3,7 +3,6 @@
 > **Node.js bindings for the Rust implementation of OpenClaw by [Neul Labs](https://neullabs.com)**
 
 [![Crates.io](https://img.shields.io/crates/v/openclaw-node.svg)](https://crates.io/crates/openclaw-node)
-[![npm](https://img.shields.io/npm/v/openclaw-node.svg)](https://www.npmjs.com/package/openclaw-node)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 
 Part of [openclaw-rs](https://github.com/neul-labs/openclaw-rs), a Rust implementation of [OpenClaw](https://github.com/openclaw/openclaw) by [Neul Labs](https://neullabs.com). This package provides napi-rs bindings exposing the Rust core to Node.js applications.
@@ -19,14 +18,15 @@ Part of [openclaw-rs](https://github.com/neul-labs/openclaw-rs), a Rust implemen
 
 ## Installation
 
-```bash
-# From npm (when published)
-npm install openclaw-node
+> **No npm package is published yet.** The `openclaw-node` name on npm belongs to an unrelated project (a Node.js client for the OpenClaw Gateway WebSocket protocol), so installing `openclaw-node` from npm would install someone else's code, without any of the exports documented here. Build the bindings from source instead:
 
-# From source
-cd bridge/openclaw-node
-npm run build
+```bash
+git clone https://github.com/deputyos/openclaw-rs
+cd openclaw-rs
+cargo build -p openclaw-node --release
 ```
+
+That produces the napi-rs `cdylib` under `target/release/`. There is no `package.json` in `bridge/openclaw-node/` yet, so there is nothing for `npm install` or `napi build` to use; publishing under a scoped npm name is a follow-up. The examples below show the intended API surface and assume the locally built module is linked into your project as `openclaw-node`.
 
 ## Quick Start
 
@@ -371,15 +371,15 @@ Error codes:
 # - Node.js 20+
 
 # Clone the repository
-git clone https://github.com/neul-labs/openclaw-rs
-cd openclaw-rs/bridge/openclaw-node
+git clone https://github.com/deputyos/openclaw-rs
+cd openclaw-rs
 
-# Build with napi
-npm install
-npm run build
+# Build the napi-rs cdylib (bridge/openclaw-node has no package.json,
+# so npm install / npm run build cannot work there)
+cargo build -p openclaw-node --release
 
 # Run tests
-cargo test
+cargo test -p openclaw-node
 ```
 
 ## License
