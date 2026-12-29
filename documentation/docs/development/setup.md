@@ -111,17 +111,17 @@ npm run build
 
 ### Node.js Bindings
 
+`bridge/openclaw-node/` has no `package.json`, so `npm install` and
+`npm run build` cannot work there, and no npm package is published
+(the `openclaw-node` name on npm is an unrelated project). Build the
+napi-rs `cdylib` with Cargo from the repository root:
+
 ```bash
-cd bridge/openclaw-node
-
-# Install dependencies
-npm install
-
-# Build native module
-npm run build
+# Release build
+cargo build -p openclaw-node --release
 
 # Debug build
-npm run build:debug
+cargo build -p openclaw-node
 ```
 
 ---
@@ -202,10 +202,7 @@ npm run test:e2e
 ### Node.js Bindings Tests
 
 ```bash
-cd bridge/openclaw-node
-
-# Run tests
-npm test
+cargo test -p openclaw-node
 ```
 
 ---
@@ -398,11 +395,11 @@ cargo test test_name -- --nocapture
 
 ### Linking Errors (Node.js)
 
+Rebuild the native module from a clean state:
+
 ```bash
-cd bridge/openclaw-node
-rm -rf node_modules
-npm install
-npm run build
+cargo clean -p openclaw-node
+cargo build -p openclaw-node --release
 ```
 
 ---

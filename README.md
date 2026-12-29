@@ -73,7 +73,7 @@ This is a **Rust implementation** of [OpenClaw](https://github.com/openclaw/open
 | [`openclaw-gateway`](crates/openclaw-gateway) | ✅ Complete | HTTP/WS server, JSON-RPC, embedded UI |
 | [`openclaw-plugins`](crates/openclaw-plugins) | ⚠️ Partial | Plugin API, FFI bridge (wasmtime) |
 | [`openclaw-cli`](crates/openclaw-cli) | ✅ Complete | CLI commands (onboard, gateway, status, config) |
-| [`openclaw-node`](bridge/openclaw-node) | ✅ Complete | napi-rs bindings for Node.js |
+| [`openclaw-node`](bridge/openclaw-node) | ⚠️ Build from source | napi-rs bindings for Node.js (no npm package published yet; the `openclaw-node` name on npm is an unrelated project) |
 | [`openclaw-ui`](crates/openclaw-ui) | ✅ Complete | Vue 3 web dashboard (embedded in gateway) |
 
 ---
@@ -135,6 +135,14 @@ openclaw agents list
 ```
 
 ### Node.js (via openclaw-node)
+
+No npm package is published yet, and the `openclaw-node` name on npm
+belongs to an unrelated project — do not install `openclaw-node` from npm.
+Build the bindings from source with
+`cargo build -p openclaw-node --release` (see
+[`bridge/openclaw-node`](bridge/openclaw-node)); the example assumes
+the locally built module is linked into your project as
+`openclaw-node`.
 
 ```javascript
 const { AnthropicProvider, NodeEventStore } = require('openclaw-node');

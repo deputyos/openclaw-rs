@@ -241,10 +241,12 @@ Built with:
 
 ### openclaw-node
 
-**Node.js bindings.**
+**Node.js bindings.** No npm package is published yet, and the
+`openclaw-node` name on npm belongs to an unrelated project. Build
+from source instead:
 
 ```bash
-npm install openclaw-node
+cargo build -p openclaw-node --release
 ```
 
 Provides:
@@ -295,7 +297,7 @@ For crates.io publishing, use this order:
 6. `openclaw-agents`
 7. `openclaw-gateway`
 8. `openclaw-cli`
-9. `openclaw-node` (npm)
+9. `openclaw-node` (npm, once a scoped package is published)
 
 ---
 

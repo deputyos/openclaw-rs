@@ -9,19 +9,15 @@ The `openclaw-node` package provides native Node.js bindings to the Rust core, o
 
 ## Installation
 
+> **No npm package is published yet.** The `openclaw-node` name on npm belongs to an unrelated project (a Node.js client for the OpenClaw Gateway WebSocket protocol), so installing `openclaw-node` from npm would install someone else's code, without any of the exports documented here. Build the bindings from source instead:
+
 ```bash
-npm install openclaw-node
-# or
-yarn add openclaw-node
-# or
-pnpm add openclaw-node
+git clone https://github.com/deputyos/openclaw-rs
+cd openclaw-rs
+cargo build -p openclaw-node --release
 ```
 
-The package includes pre-built binaries for:
-
-- Linux (x64, arm64)
-- macOS (x64, arm64)
-- Windows (x64)
+That produces the napi-rs `cdylib` under `target/release/`. There is no `package.json` in `bridge/openclaw-node/` yet, so there is nothing for `npm install` or `napi build` to use; publishing under a scoped npm name is a follow-up. The examples below show the intended API surface and assume the locally built module is linked into your project as `openclaw-node`.
 
 ---
 
