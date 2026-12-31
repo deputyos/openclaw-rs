@@ -42,7 +42,7 @@ argon2 = "0.6"
 rand = "0.9"
 secrecy = { version = "0.10", features = ["serde"] }
 zeroize = { version = "1", features = ["derive"] }
-jsonwebtoken = "12"
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 
 # Time
 chrono = { version = "0.4", features = ["serde"] }

@@ -63,7 +63,10 @@ pub fn confirm_default_yes(prompt: &str) -> Result<bool, dialoguer::Error> {
 
 /// Prompt for selection from a list of options.
 #[allow(dead_code)]
-pub fn select<T: ToString>(prompt: &str, options: &[T]) -> Result<usize, dialoguer::Error> {
+pub fn select<T: std::fmt::Display>(
+    prompt: &str,
+    options: &[T],
+) -> Result<usize, dialoguer::Error> {
     Select::with_theme(&theme())
         .with_prompt(prompt)
         .items(options)
