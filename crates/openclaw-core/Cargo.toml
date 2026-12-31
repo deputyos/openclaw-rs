@@ -52,11 +52,11 @@ reqwest = { workspace = true }
 
 # Utilities
 hex = "0.4"
-dirs = "5"
+dirs = "7"
 
 # Platform-specific
 [target.'cfg(unix)'.dependencies]
-nix = { version = "0.29", features = ["fs"] }
+nix = { version = "0.31", features = ["fs"] }
 
 [dev-dependencies]
 tempfile = { workspace = true }

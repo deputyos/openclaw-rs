@@ -69,14 +69,25 @@ impl JwtManager {
     /// Create a new JWT manager with a secret key.
     ///
     /// The secret should be at least 32 bytes for security.
-    #[must_use]
-    pub fn new(secret: &[u8], access_expiry: Duration, refresh_expiry: Duration) -> Self {
-        Self {
-            encoding_key: EncodingKey::from_secret(secret),
-            decoding_key: DecodingKey::from_secret(secret),
+    ///
+    /// # Errors
+    ///
+    /// Returns error if the secret is empty.
+    pub fn new(
+        secret: &[u8],
+        access_expiry: Duration,
+        refresh_expiry: Duration,
+    ) -> Result<Self, AuthError> {
+        let encoding_key = EncodingKey::from_secret(secret)
+            .map_err(|e| AuthError::Config(format!("Invalid JWT secret: {e}")))?;
+        let decoding_key = DecodingKey::from_secret(secret)
+            .map_err(|e| AuthError::Config(format!("Invalid JWT secret: {e}")))?;
+        Ok(Self {
+            encoding_key,
+            decoding_key,
             access_expiry,
             refresh_expiry,
-        }
+        })
     }
 
     /// Create a JWT manager from a hex-encoded secret.
@@ -91,7 +102,7 @@ impl JwtManager {
     ) -> Result<Self, AuthError> {
         let secret = hex::decode(hex_secret)
             .map_err(|e| AuthError::Config(format!("Invalid hex secret: {e}")))?;
-        Ok(Self::new(&secret, access_expiry, refresh_expiry))
+        Self::new(&secret, access_expiry, refresh_expiry)
     }
 
     /// Generate a random 256-bit secret key.
@@ -291,6 +302,7 @@ mod tests {
             Duration::from_secs(3600),      // 1 hour
             Duration::from_secs(7 * 86400), // 7 days
         )
+        .expect("valid secret")
     }
 
     #[test]

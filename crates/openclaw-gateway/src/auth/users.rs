@@ -4,7 +4,7 @@ use std::path::Path;
 
 use argon2::{
     Argon2,
-    password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString, rand_core::OsRng},
+    password_hash::{PasswordHasher, PasswordVerifier, phc::PasswordHash},
 };
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -391,11 +391,9 @@ impl UserStore {
 
 /// Hash a password using Argon2id.
 fn hash_password(password: &str) -> Result<String, AuthError> {
-    let salt = SaltString::generate(&mut OsRng);
-    let argon2 = Argon2::default();
-
-    argon2
-        .hash_password(password.as_bytes(), &salt)
+    // argon2 0.6 draws a random salt from the OS (getrandom feature).
+    Argon2::default()
+        .hash_password(password.as_bytes())
         .map(|h| h.to_string())
         .map_err(|e| AuthError::Config(format!("Password hashing failed: {e}")))
 }

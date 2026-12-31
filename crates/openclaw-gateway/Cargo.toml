@@ -51,7 +51,7 @@ sled = { workspace = true }
 hex = "0.4"
 
 # System
-dirs = "5"
+dirs = "7"
 
 # Static asset embedding (for UI)
 rust-embed = { version = "8", features = ["compression"], optional = true }
